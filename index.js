@@ -25,6 +25,7 @@ const client = new MongoClient(`${process.env.URI}`);
 const db = client.db("Event-Manager"); 
 const eventCollection = db.collection("events")
 const userCollection = db.collection("users")
+const bookCollection = db.collection("books")
 
 
 app.get('/', (req, res) => {
@@ -99,6 +100,12 @@ app.delete("/events/:id", async (req, res) => {
 app.post("/addUser", async (req, res) => {
   const user = req.body;
   const result = await userCollection.insertOne(user);
+  res.send(result);
+})
+// booking
+app.post("/books", async (req, res) => {
+  const booking = req.body;
+  const result = await bookCollection.insertOne(booking);
   res.send(result);
 })
 
