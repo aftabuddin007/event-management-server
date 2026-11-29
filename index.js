@@ -108,6 +108,29 @@ app.post("/books", async (req, res) => {
   const result = await bookCollection.insertOne(booking);
   res.send(result);
 })
+// get booking
+app.get("/books", async (req, res) => {
+  const result = await bookCollection.find().toArray();
+  res.send(result);
+})
+// get booking by email
+app.get("/books/:email", async (req, res) => {
+  const email = req.params.email;
+  const query = { email: email };
+  const result = await bookCollection.find(query).toArray();
+  res.send(result);
+})
+
+
+// delete booking
+app.delete("/books/:id", async (req, res) => {
+  const id = req.params.id;
+  const query = { _id: new ObjectId(id) };
+  const result = await bookCollection.deleteOne(query);
+  res.send(result);
+}
+)
+
 
 
 
