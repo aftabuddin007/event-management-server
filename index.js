@@ -128,8 +128,12 @@ app.delete("/books/:id", async (req, res) => {
   const query = { _id: new ObjectId(id) };
   const result = await bookCollection.deleteOne(query);
   res.send(result);
-}
-)
+})
+// edit
+app.patch("/books/:id", async (req, res) => {
+  const id = req.params.id;
+  const updatedBooking = req.body;
+})
 
 
 
